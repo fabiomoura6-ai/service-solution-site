@@ -111,6 +111,34 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .pilar__n { display: block; font-weight: 800; font-size: .9rem; color: var(--verde); letter-spacing: .1em; margin-bottom: 8px; }
 .pilar p { margin: 0; font-size: .97rem; }
 
+/* Destaque de lasers no topo */
+.destaque-laser { display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; padding: 10px 18px 10px 12px; border-radius: 999px; background: var(--marinho); color: #fff; text-decoration: none; font-size: .97rem; box-shadow: 0 8px 20px rgba(11, 45, 107, .22); transition: transform .15s; }
+.destaque-laser:hover { transform: translateY(-2px); }
+.destaque-laser svg { width: 28px; height: 28px; padding: 4px; border-radius: 50%; background: var(--verde); color: #fff; }
+.destaque-laser b { color: var(--verde-cl); }
+.txt-verde { color: var(--verde); }
+
+/* Seção de lasers (especialidade) */
+.lasers { position: relative; overflow: hidden; background: radial-gradient(700px 300px at 85% 0%, rgba(108, 194, 74, .16), transparent 70%), linear-gradient(160deg, var(--marinho-esc), var(--marinho) 70%); color: #cfdcf2; }
+.lasers::before { content: ""; position: absolute; left: -10%; right: -10%; top: 118px; height: 2px; background: linear-gradient(90deg, transparent, var(--verde-cl) 30%, #fff 50%, var(--verde-cl) 70%, transparent); opacity: .55; box-shadow: 0 0 18px 2px rgba(108, 194, 74, .5); }
+.lasers .secao__cab h2 { color: #fff; }
+.lasers .txt-verde { color: var(--verde-cl); }
+.lasers .kicker { color: var(--verde-cl); }
+.lasers__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.laser { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--raio); padding: 30px 26px; }
+.laser--destaque { background: #fff; color: var(--texto); border-color: #fff; }
+.laser h3 { color: #fff; font-size: 1.35rem; }
+.laser--destaque h3 { color: var(--tinta); }
+.laser__tag { display: inline-block; margin-bottom: 14px; padding: 4px 12px; border-radius: 999px; background: rgba(108, 194, 74, .18); color: var(--verde-cl); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.laser--destaque .laser__tag { background: rgba(76, 159, 47, .12); color: var(--verde-esc); }
+.laser p { font-size: .97rem; }
+.laser ul { list-style: none; padding: 0; margin: 0; }
+.laser li { position: relative; padding: 7px 0 7px 28px; font-size: .95rem; border-top: 1px solid rgba(255, 255, 255, .1); }
+.laser--destaque li { border-color: var(--linha); }
+.laser li::before { content: ""; position: absolute; left: 0; top: 15px; width: 14px; height: 3px; border-radius: 2px; background: var(--verde-cl); box-shadow: 0 0 8px rgba(108, 194, 74, .8); }
+.lasers__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 36px; padding: 22px 28px; border-radius: var(--raio); border: 1px solid rgba(255, 255, 255, .18); }
+.lasers__cta p { margin: 0; color: #fff; font-weight: 700; font-size: 1.1rem; }
+
 /* Cards de serviço */
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .card { position: relative; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 30px 24px; transition: transform .2s, box-shadow .2s; overflow: hidden; }
@@ -212,6 +240,7 @@ a.contato:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
 @media (max-width: 1100px) {
   .menu { gap: 18px; }
   .cards, .passos { grid-template-columns: repeat(2, 1fr); }
+  .lasers__grid { grid-template-columns: 1fr; max-width: 640px; }
   .equip, .contato-grid { grid-template-columns: 1fr; }
   .marcas { position: static; }
 }
@@ -248,6 +277,9 @@ a.contato:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
   .marca__txt b { font-size: 1.2rem; }
   .marca__txt small { font-size: .56rem; letter-spacing: .1em; }
   .cards, .passos, .contatos, .equip__lista, .form__2 { grid-template-columns: 1fr; }
+  .destaque-laser { font-size: .9rem; }
+  .lasers__cta { padding: 20px; }
+  .lasers__cta .btn { flex: 1 1 100%; }
   .hero__cta .btn, .form__acoes .btn { flex: 1 1 100%; }
   .hero__pilares { display: grid; grid-template-columns: repeat(3, 1fr); }
   .hero__pilares li { flex-direction: column; text-align: center; padding: 4px 6px; font-size: .68rem; gap: 6px; }
