@@ -26,14 +26,14 @@
 
   // Botões "Solicitar proposta" etc. já escolhem o assunto do formulário
   var assunto = document.getElementById('assunto');
-  document.querySelectorAll('[data-assunto]').forEach(function (a) {
+  if (assunto) document.querySelectorAll('[data-assunto]').forEach(function (a) {
     a.addEventListener('click', function () { assunto.value = a.getAttribute('data-assunto'); });
   });
 
   // Formulário: monta a mensagem e abre WhatsApp ou e-mail (site estático, nada é guardado)
   var form = document.getElementById('form-contato');
   var erro = document.getElementById('form-erro');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
     var faltando = ['nome', 'mensagem'].filter(function (n) {
