@@ -60,7 +60,7 @@
       window.location.href = 'mailto:fabio.moura6@icloud.com?subject=' +
         encodeURIComponent('Site — ' + f.assunto.value) + '&body=' + encodeURIComponent(texto.replace(/\*/g, ''));
     } else {
-      window.open('https://wa.me/5511977720013?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+      window.open('https://wa.me/5554996572095?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     }
   });
 

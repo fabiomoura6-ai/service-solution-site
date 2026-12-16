@@ -1,6 +1,6 @@
 // Service Solution — vitrine de equipamentos à venda
 (function () {
-  var WA = '5511977720013';
+  var WA = '5554996572095';
   var lista = (window.CATALOGO || []).filter(function (e) { return e.status !== 'vendido'; });
   var ORDEM_CAT = ['Lasers', 'Cirurgia', 'Diagnóstico e imagem', 'Consultório e refração', 'Peças e acessórios'];
   var ORDEM_COND = ['Novo', 'Seminovo', 'Seminovo revisado', 'Usado revisado', 'Usado no estado'];
