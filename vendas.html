@@ -16,6 +16,28 @@
   <meta property="og:image" content="https://servicesolutionoftalmo.com.br/img/og-emblema.png">
   <meta property="og:url" content="https://servicesolutionoftalmo.com.br/vendas.html">
   <link rel="canonical" href="https://servicesolutionoftalmo.com.br/vendas.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://servicesolutionoftalmo.com.br/vendas.html">
+  <link rel="alternate" hreflang="en" href="https://servicesolutionoftalmo.com.br/sales.html">
+  <link rel="alternate" hreflang="x-default" href="https://servicesolutionoftalmo.com.br/sales.html">
+  <!-- idioma -->
+  <script>
+  // Visitante de fora do Brasil e sem português no navegador vai para a versão em inglês.
+  // A escolha feita no botão PT/EN fica lembrada e vale mais que a detecção.
+  (function () {
+    try {
+      if (/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview|lighthouse/i.test(navigator.userAgent)) return;
+      if (document.referrer && new URL(document.referrer).host === location.host) return;
+      var escolha = null;
+      try { escolha = localStorage.getItem('ss-idioma'); } catch (e) {}
+      var linguas = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt'];
+      var portugues = linguas.some(function (l) { return /^pt/i.test(l); });
+      var fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var brasil = /^(Brazil\/|America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Santarem|Araguaina|Manaus|Eirunepe|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Porto_Acre|Noronha)$)/.test(fuso);
+      if (escolha === 'en' || (!escolha && !portugues && !brasil)) location.replace('sales.html' + location.search + location.hash);
+    } catch (e) {}
+  })();
+  </script>
+  <!-- /idioma -->
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -28,6 +50,7 @@
         <svg class="marca__emb" aria-hidden="true"><use href="#emblema"/></svg>
         <span class="marca__txt"><b><i>Service</i> <em>Solution</em></b><small>Equipamentos oftalmológicos</small></span>
       </a>
+      <div class="idiomas"><span aria-current="true">PT</span><a href="sales.html" lang="en" hreflang="en" data-idioma="en" aria-label="English version">EN</a></div>
       <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
         <span></span><span></span><span></span>
       </button>

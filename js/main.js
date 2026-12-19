@@ -2,6 +2,15 @@
 (function () {
   document.documentElement.classList.add('js');
 
+  // Textos das páginas em inglês (en.html e sales.html)
+  var EN = document.documentElement.lang === 'en';
+  function L(pt, en) { return EN ? en : pt; }
+
+  // Botão PT/EN: lembra a escolha do visitante
+  document.querySelectorAll('[data-idioma]').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('ss-idioma', a.getAttribute('data-idioma')); } catch (e) {} });
+  });
+
   // Ano no rodapé
   var ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();
@@ -15,11 +24,11 @@
   // Menu móvel
   var btn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
-  function fechar() { menu.classList.remove('aberto'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menu'); }
+  function fechar() { menu.classList.remove('aberto'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', L('Abrir menu', 'Open menu')); }
   btn.addEventListener('click', function () {
     var aberto = menu.classList.toggle('aberto');
     btn.setAttribute('aria-expanded', String(aberto));
-    btn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    btn.setAttribute('aria-label', aberto ? L('Fechar menu', 'Close menu') : L('Abrir menu', 'Open menu'));
   });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', fechar); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
@@ -45,20 +54,20 @@
     if (faltando.length) { f[faltando[0]].focus(); return; }
 
     var linhas = [
-      'Olá! Vim pelo site da Service Solution.',
-      '*Assunto:* ' + f.assunto.value,
-      '*Nome:* ' + f.nome.value.trim()
+      L('Olá! Vim pelo site da Service Solution.', 'Hello! I found you through the Service Solution website.'),
+      L('*Assunto:* ', '*Subject:* ') + f.assunto.value,
+      L('*Nome:* ', '*Name:* ') + f.nome.value.trim()
     ];
-    if (f.clinica.value.trim()) linhas.push('*Clínica/hospital:* ' + f.clinica.value.trim());
-    if (f.cidade.value.trim()) linhas.push('*Cidade:* ' + f.cidade.value.trim());
-    if (f.equipamento.value.trim()) linhas.push('*Equipamento:* ' + f.equipamento.value.trim());
+    if (f.clinica.value.trim()) linhas.push(L('*Clínica/hospital:* ', '*Clinic/hospital:* ') + f.clinica.value.trim());
+    if (f.cidade.value.trim()) linhas.push(L('*Cidade:* ', '*City and country:* ') + f.cidade.value.trim());
+    if (f.equipamento.value.trim()) linhas.push(L('*Equipamento:* ', '*Equipment:* ') + f.equipamento.value.trim());
     linhas.push('', f.mensagem.value.trim());
     var texto = linhas.join('\n');
 
     var via = (e.submitter && e.submitter.value) || 'wa';
     if (via === 'email') {
       window.location.href = 'mailto:fabio.moura6@icloud.com?subject=' +
-        encodeURIComponent('Site — ' + f.assunto.value) + '&body=' + encodeURIComponent(texto.replace(/\*/g, ''));
+        encodeURIComponent(L('Site — ', 'Website — ') + f.assunto.value) + '&body=' + encodeURIComponent(texto.replace(/\*/g, ''));
     } else {
       window.open('https://wa.me/5554996572095?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     }

@@ -2,6 +2,9 @@
 // Aparece depois de alguns segundos ou de rolar parte da página, mostra os
 // equipamentos do catálogo em rodízio e some de vez quando o visitante fecha.
 (function () {
+  var EN = document.documentElement.lang === 'en';
+  function L(pt, en) { return EN ? en : pt; }
+  var COND = { 'Novo': 'New', 'Seminovo': 'Pre-owned', 'Seminovo revisado': 'Pre-owned, serviced', 'Usado revisado': 'Used, serviced', 'Usado no estado': 'Used, as is' };
   var CHAVE = 'ss-anuncio-fechado';
   var ESPERA = 10000;      // ms até aparecer sozinho
   var ROLAGEM = 0.3;       // ou ao rolar 30% da página
@@ -18,16 +21,16 @@
 
   var el = document.createElement('aside');
   el.className = 'anuncio';
-  el.setAttribute('aria-label', 'Equipamento à venda');
+  el.setAttribute('aria-label', L('Equipamento à venda', 'Equipment for sale'));
   el.innerHTML =
-    '<button type="button" class="anuncio__fechar" aria-label="Fechar anúncio">&times;</button>' +
+    '<button type="button" class="anuncio__fechar" aria-label="' + L('Fechar anúncio', 'Close ad') + '">&times;</button>' +
     '<a class="anuncio__link">' +
       '<span class="anuncio__foto"><img alt=""></span>' +
       '<span class="anuncio__texto">' +
         '<span class="anuncio__selo"></span>' +
         '<strong class="anuncio__nome"></strong>' +
-        '<span class="anuncio__preco">Preço sob consulta</span>' +
-        '<span class="anuncio__cta">Ver equipamento →</span>' +
+        '<span class="anuncio__preco">' + L('Preço sob consulta', 'Price on request') + '</span>' +
+        '<span class="anuncio__cta">' + L('Ver equipamento', 'See equipment') + ' →</span>' +
       '</span>' +
     '</a>' +
     '<span class="anuncio__pontos" aria-hidden="true"></span>';
@@ -39,12 +42,12 @@
   pontos.innerHTML = itens.length > 1 ? itens.map(function () { return '<i></i>'; }).join('') : '';
 
   function mostrarItem(i) {
-    var e = itens[i];
-    link.href = 'vendas.html#' + encodeURIComponent(e.codigo);
+    var e = itens[i], titulo = (EN && e.nome_en) || e.nome;
+    link.href = L('vendas.html#', 'sales.html#') + encodeURIComponent(e.codigo);
     img.src = e.fotos[0];
-    selo.textContent = 'À venda' + (e.condicao ? ' · ' + e.condicao : '');
-    nome.textContent = e.nome;
-    link.setAttribute('aria-label', 'À venda: ' + e.nome + '. Ver equipamento');
+    selo.textContent = L('À venda', 'For sale') + (e.condicao ? ' · ' + ((EN && COND[e.condicao]) || e.condicao) : '');
+    nome.textContent = titulo;
+    link.setAttribute('aria-label', L('À venda: ', 'For sale: ') + titulo + L('. Ver equipamento', '. See equipment'));
     Array.prototype.forEach.call(pontos.children, function (p, k) { p.className = k === i ? 'ativo' : ''; });
   }
   mostrarItem(pos);

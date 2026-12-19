@@ -18,6 +18,14 @@ window.CATALOGO = [
     ],
     "fotos": [
       "img/vendas/ss-001-355d98.jpg"
+    ],
+    "nome_en": "Alcon Verion — image-guided surgery system",
+    "descricao_en": "Imaging and surgical guidance system for cataract surgery. The reference unit takes the measurements before surgery: a high-resolution image of the eye (scleral vessels and iris features), corneal radii, pupillometry and white-to-white distance. With the Digital Marker in the operating room, this information appears in the microscope to guide incisions and the alignment of toric lenses, with no manual marking.",
+    "itens_en": [
+      "Reference unit for preoperative measurements",
+      "Height-adjustable table with casters",
+      "Monitor, keyboard and mouse",
+      "Installation and calibration by Service Solution"
     ]
   },
   {
@@ -37,6 +45,13 @@ window.CATALOGO = [
     ],
     "fotos": [
       "img/vendas/ss-002-623c55.jpg"
+    ],
+    "nome_en": "Alcon ARGOS — optical biometer",
+    "descricao_en": "Swept-source OCT optical biometer for intraocular lens calculation. It measures axial length in segments, taking each part of the eye into account, and shows the OCT image from cornea to retina during capture, which makes measurement easier even in dense cataracts. It integrates with Alcon's image-guided surgery systems.",
+    "itens_en": [
+      "Swept-source OCT optical biometry",
+      "Real-time OCT image during capture",
+      "Installation and calibration by Service Solution"
     ]
   },
   {
@@ -57,6 +72,14 @@ window.CATALOGO = [
     ],
     "fotos": [
       "img/vendas/ss-003-3b07a2.jpg"
+    ],
+    "nome_en": "Alcon PurePoint laser with Zeiss 30 SL-M slit lamp",
+    "descricao_en": "532 nm green laser photocoagulator for retinal treatments, coupled to a Zeiss 30 SL-M slit lamp and mounted on a table with electric height adjustment. The laser has voice confirmation of settings and two output ports, for use with a slit lamp, endoprobe or indirect ophthalmoscope.",
+    "itens_en": [
+      "PurePoint 532 nm laser with key",
+      "Zeiss 30 SL-M slit lamp with laser adapter",
+      "Table with electric height adjustment",
+      "Installation and calibration by Service Solution"
     ]
   },
   {
@@ -76,6 +99,13 @@ window.CATALOGO = [
     ],
     "fotos": [
       "img/vendas/ss-004-629c57.jpg"
+    ],
+    "nome_en": "Alcon NGENUITY — 3D visualization system",
+    "descricao_en": "3D visualization system for vitreoretinal and cataract surgery: the surgeon operates looking at a 3D monitor, wearing passive 3D glasses, instead of through the microscope eyepieces. The complete system consists of a 3D HDR camera, image processor and 55-inch 4K OLED monitor. Please confirm by WhatsApp which components come with this unit.",
+    "itens_en": [
+      "3D monitor on a height-adjustable stand with casters",
+      "Processing unit",
+      "Installation and calibration by Service Solution"
     ]
   },
   {
@@ -96,6 +126,14 @@ window.CATALOGO = [
     ],
     "fotos": [
       "img/vendas/ss-005-c515e1.jpg"
+    ],
+    "nome_en": "Alcon LuxOR surgical microscope",
+    "descricao_en": "Ophthalmic surgical microscope with ILLUMIN-i illumination, which spreads light over a wide area and keeps the red reflex stable during cataract surgery, with good depth of field. Floor stand with casters, motorized zoom and focus controlled by the foot pedal, touchscreen control panel and image monitor.",
+    "itens_en": [
+      "Floor stand with casters",
+      "Touchscreen control panel",
+      "Image monitor",
+      "Installation and calibration by Service Solution"
     ]
   },
   {
@@ -115,6 +153,12 @@ window.CATALOGO = [
     "fotos": [
       "img/vendas/ss-006-fa0ccb.jpg",
       "img/vendas/conjunto-048ee9.jpg"
+    ],
+    "nome_en": "Alcon Constellation vitrectomy system",
+    "descricao_en": "Vitrectomy platform for vitreoretinal surgery. It automatically compensates intraocular pressure during surgery with its flow sensor, works with high-speed vitrectomy probes and has voice confirmation of settings, a multifunction foot pedal and laser ports. In the group photo, it is the unit on the left.",
+    "itens_en": [
+      "Multifunction foot pedal",
+      "Installation and calibration by Service Solution"
     ]
   },
   {
@@ -135,6 +179,13 @@ window.CATALOGO = [
     "fotos": [
       "img/vendas/ss-007-0f8d1f.jpg",
       "img/vendas/conjunto-048ee9.jpg"
+    ],
+    "nome_en": "Alcon Legion phacoemulsification system",
+    "descricao_en": "Compact phacoemulsification system for cataract surgery, with OZil torsional technology and the same fluidics module as the Centurion. Its small size makes it easy to move between rooms. In the group photo, it is the unit in the center.",
+    "itens_en": [
+      "Foot pedal",
+      "Table with casters",
+      "Installation and calibration by Service Solution"
     ]
   },
   {
@@ -153,6 +204,11 @@ window.CATALOGO = [
     "fotos": [
       "img/vendas/ss-008-9b90f2.jpg",
       "img/vendas/conjunto-048ee9.jpg"
+    ],
+    "nome_en": "Alcon Centurion phacoemulsification system",
+    "descricao_en": "Phacoemulsification system for cataract surgery with Active Fluidics: a built-in pressure sensor adjusts the flow automatically to maintain the intraocular pressure set by the surgeon. It uses OZil torsional technology for nucleus removal. In the group photo, it is the unit on the right.",
+    "itens_en": [
+      "Installation and calibration by Service Solution"
     ]
   }
 ];

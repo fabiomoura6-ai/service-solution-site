@@ -428,3 +428,30 @@ a.contato:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
 @media (prefers-reduced-motion: reduce) {
   .anuncio, .anuncio__link { transition: none; }
 }
+
+/* Seletor de idioma PT / EN */
+.topo__in { gap: 18px; }
+.marca { margin-right: auto; }
+.idiomas { order: 3; display: flex; border: 1.5px solid var(--linha); border-radius: 999px; overflow: hidden; font-size: .8rem; font-weight: 800; line-height: 1; flex-shrink: 0; }
+.idiomas > * { padding: 10px; min-width: 38px; text-align: center; text-decoration: none; color: var(--marinho); }
+.idiomas > span { background: var(--marinho); color: #fff; }
+.idiomas > a:hover, .idiomas > a:focus-visible { background: var(--cinza); }
+.marca--rodape { margin-right: 0; }
+@media (max-width: 960px) {
+  .topo__in { gap: 8px; }
+  .idiomas { order: 0; }
+}
+@media (max-width: 600px) {
+  .idiomas > span { display: none; }
+  .idiomas > a { padding: 12px; }
+}
+/* Telas médias: o botão do WhatsApp do menu sai (o flutuante continua) para caber o seletor de idioma */
+@media (min-width: 961px) and (max-width: 1300px) {
+  .menu { gap: clamp(10px, 3.8vw - 26px, 24px); }
+  .menu .btn { display: none; }
+  .marca__txt { white-space: nowrap; }
+}
+@media (min-width: 1301px) {
+  .menu { gap: 18px; }
+  .marca__txt { white-space: nowrap; }
+}
