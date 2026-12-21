@@ -607,6 +607,7 @@ const CFG=window.COMPRAS_CFG||{};
 async function boot(){
  const gate=$('gate'),app=$('app'),msg=(t,ok)=>{$('l_m').textContent=t;$('l_m').className='msg'+(ok?' ok':'')};
  if(!CFG.url||!CFG.anon||!window.supabase){msg('Sistema ainda não configurado: faltam o endereço e a chave pública do Supabase.');return}
+ const novoAcesso=/type=(invite|recovery)/.test(location.hash);
  const sb=window.supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  let mode='login';
  const setMode=m=>{mode=m;$('l_pw').hidden=m!=='login';$('l_p').required=m==='login';$('l_np').hidden=m!=='nova';$('l_n').required=m==='nova';$('l_e').closest('div').hidden=m==='nova';$('l_e').required=m!=='nova';$('l_b').textContent=m==='login'?'Entrar':m==='nova'?'Salvar nova senha':'Enviar link por e-mail';$('l_f').textContent=m==='login'?'Esqueci a senha':'Voltar para o login'};
@@ -616,7 +617,7 @@ async function boot(){
   try{
    if(mode==='login'){const{error}=await sb.auth.signInWithPassword({email:$('l_e').value.trim(),password:$('l_p').value});if(error)throw error}
    else if(mode==='esqueci'){const{error}=await sb.auth.resetPasswordForEmail($('l_e').value.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;msg('Se o e-mail estiver cadastrado, chega um link para criar uma nova senha.',1)}
-   else{const{error}=await sb.auth.updateUser({password:$('l_n').value});if(error)throw error;msg('Senha alterada.',1);setMode('login')}
+   else{const{error}=await sb.auth.updateUser({password:$('l_n').value});if(error)throw error;msg('Senha criada.',1);setMode('login');const{data:ss}=await sb.auth.getSession();show(ss.session)}
   }catch(err){msg(/invalid login/i.test(err?.message||'')?'E-mail ou senha incorretos.':'Não deu certo: '+(err?.message||err))}
   $('l_b').disabled=false;
  });
@@ -632,7 +633,8 @@ async function boot(){
   gate.hidden=true;app.hidden=false;
   if(!started){started=true;start(makeDb(sb))}
  };
- sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){gate.hidden=false;app.hidden=true;setMode('nova');msg('Crie sua nova senha.',1);return}setTimeout(()=>show(session))});
+ let pedirSenha=novoAcesso;
+ sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'||(pedirSenha&&session)){pedirSenha=false;history.replaceState(null,'',location.pathname);gate.hidden=false;app.hidden=true;setMode('nova');msg('Crie sua senha para entrar no sistema.',1);return}setTimeout(()=>show(session))});
  const{data}=await sb.auth.getSession();if(!data.session)gate.hidden=false;
 }
 /* adaptador: mesmo jeito de usar do armazenamento anterior (coleções e documentos) */
