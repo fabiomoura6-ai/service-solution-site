@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compras · Service Solution</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04101f);--ink:light-dark(#0a1a33,#e8f1fb);--mut:light-dark(#4f5d73,#9db0c8);--nv:#0b2d6b;--nvk:#051631;--gr:#5cb83a;--grd:light-dark(#2f7a17,#8fd24c);--pan:light-dark(#e8f6ff,#071d3c);--ln:light-dark(#cfdceb,#1c3558);--hot:light-dark(#c2410c,#ff9a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(32px,4.4vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:6px}
+h3{font-size:18px}
+p{margin:0}
+a{color:inherit}
+.top{background:var(--nv);color:#fff}
+:root[data-theme=dark] .top{background:var(--nvk)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top{background:var(--nvk)}}
+.top .lede{max-width:64ch;margin-top:10px;font-size:17px;color:#d6e6ff}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:18px}
+.nav a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid #ffffff44;padding-block:8px 2px}
+.beam{height:6px;background:linear-gradient(90deg,var(--gr),#4fbde6)}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--nv);background:var(--nv);color:#fff;cursor:pointer}
+:root[data-theme=dark] button:not(.ghost){border-color:#2f5aa8;background:#1d4690}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--ln)}
+button.sm{min-height:36px;padding:4px 12px;font-size:14px}
+button.gr{background:var(--gr);border-color:var(--gr);color:#051631}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--nv);margin-top:16px}
+.kpis div{padding:14px 14px 14px 0;border-right:1px solid var(--ln)}
+.kpis div:last-child{border:0}
+.kpis b{display:block;font:800 clamp(24px,3.2vw,38px)/1.05 Manrope,sans-serif}
+.kpis span{font-size:13px;color:var(--mut)}
+.kpis .g b{color:var(--grd)}.kpis .h b{color:var(--hot)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs button{background:transparent;color:var(--ink);border-color:var(--ln);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--nv);border-color:var(--nv);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}
+.tools>div{flex:1 1 160px}
+.opps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}
+.op{border:2px solid var(--ln);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.op.new{border-color:var(--gr)}
+.op.al{border-color:var(--hot)}
+.hd{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pr{font:800 22px/1.1 Manrope,sans-serif}
+.meta{font-size:13px;color:var(--mut)}
+.rs{font-size:14px}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:6px}
+.act a{font-weight:800;font-size:14px;text-decoration:none;border-bottom:2px solid var(--gr);padding-block:8px 2px}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:99px;background:var(--pan);white-space:nowrap}
+.tag.nw{background:transparent;border:1px solid var(--gr);color:var(--grd)}.tag.end{background:transparent;border:1px solid var(--hot);color:var(--hot)}.tag.al{background:var(--hot);color:#fff}
+.boardnav{display:flex;gap:8px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:8px}
+.col{scroll-snap-align:start;background:light-dark(#cfe6f7,#0d2c55);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:160px}
+.col h3{font-size:15px;display:flex;justify-content:space-between;gap:8px;padding:4px 2px}
+.col h3 small{font:600 13px Manrope,sans-serif;color:var(--mut)}
+.card{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.card b{font-size:15px;line-height:1.25}
+.card .nums{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.card .mv{display:flex;gap:6px;margin-top:4px}
+.card .mv button{min-height:36px;padding:2px 10px;font-size:14px}
+.brx{border-top:1px dashed var(--ln);padding-top:6px;margin-top:2px;font-size:14px;display:grid;gap:2px}
+.brx b{font-size:14px}.brx .mg{font-weight:800}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.tbl th{font-size:13px;color:var(--mut);font-weight:600}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl ul{margin:0;padding-left:18px}
+.tblw{overflow-x:auto}
+.down{color:var(--grd);font-weight:800}.up{color:var(--hot);font-weight:800}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:16px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fields .full{grid-column:1/-1}
+.fields h3{grid-column:1/-1;font-size:15px;margin-top:6px}
+.steps{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:14px}
+.step i{display:block;height:14px;border-radius:2px;background:var(--nv)}
+:root[data-theme=dark] .step i{background:#4fbde6}
+.step.tx i{background:var(--hot)}.step.br i{background:var(--mut)}
+.step span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:4px solid var(--nv);margin-top:12px;padding-top:12px}
+.total div b{display:block;font:800 clamp(24px,3vw,36px)/1.05 Manrope,sans-serif}
+.total div span{font-size:13px;color:var(--mut)}
+.alist{display:grid;gap:8px;margin-top:14px}
+.arule{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--ln);border-radius:10px;padding:10px 14px}
+.grp{margin-top:26px}
+.grp h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grp h3 small{font:400 14px Manrope,sans-serif;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.ch{border:2px solid var(--ln);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.ch span{font-size:13px;color:var(--mut)}
+.ch .lk{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.ch .lk a{font-weight:800;font-size:14px;text-decoration:none;border-bottom:2px solid var(--gr);padding-block:6px 2px}
+.ch .lk a.g{border-color:var(--ln);font-weight:600;color:var(--mut)}
+form#q{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:14px}
+.feed{display:grid;gap:6px;margin-top:12px;font-size:15px}
+.feed div{border-bottom:1px solid var(--ln);padding-block:6px}
+.empty{border:2px dashed var(--ln);border-radius:10px;padding:24px;text-align:center;margin-top:16px}
+.empty p{color:var(--mut);margin-top:6px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+dialog{border:0;border-radius:12px;padding:0;max-width:680px;width:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog form{padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+dialog .full{grid-column:1/-1}
+dialog .act{grid-column:1/-1;justify-content:flex-end}
+[hidden]{display:none!important}
+.gate{min-height:100vh;display:grid;place-items:center;background:var(--nv);padding:16px}
+.gate form{background:var(--bg);color:var(--ink);border-radius:12px;padding:28px;width:min(420px,100%);display:grid;gap:12px}
+.gate h1{font-size:28px}
+.gate .msg{font-size:14px;min-height:1.4em;color:var(--hot)}
+.gate .msg.ok{color:var(--grd)}
+.gate .lnk{background:none;border:0;color:var(--ink);text-decoration:underline;font-weight:600;padding:0;min-height:36px;justify-self:start}
+.usr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#d6e6ff}
+.usr button{min-height:36px;padding:4px 12px;font-size:14px;background:transparent;border-color:#ffffff66}
+.foot{background:var(--nvk);color:#d6e6ff;font-size:14px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;border-bottom:2px solid var(--ln);padding-block:8px}.tbl td{border:0;padding:4px 0}.tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}form#q{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form#q .kw{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border:0}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:110px minmax(0,1fr) 100px}dialog form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+<form id="lg" autocomplete="on">
+<h1>Compras</h1>
+<p class="note" style="margin:0">Service Solution · acesso da equipe</p>
+<div><label for="l_e">E-mail</label><input id="l_e" type="email" autocomplete="username" required></div>
+<div id="l_pw"><label for="l_p">Senha</label><input id="l_p" type="password" autocomplete="current-password" required></div>
+<div id="l_np" hidden><label for="l_n">Nova senha (mínimo 8 caracteres)</label><input id="l_n" type="password" autocomplete="new-password" minlength="8"></div>
+<button type="submit" id="l_b">Entrar</button>
+<button type="button" class="lnk" id="l_f">Esqueci a senha</button>
+<p class="msg" id="l_m" role="status"></p>
+</form>
+</div>
+<div id="app" hidden>
+<header class="top band">
+<div class="in">
+<h1>Compras de equipamentos oftalmológicos nos EUA</h1>
+<p class="lede">Oportunidades encontradas a cada 2 horas em leilões, marketplaces e revendas, o funil de cada compra, o custo final no Brasil, a comparação com o preço de venda no mercado brasileiro e alertas para os modelos que você procura.</p>
+<div class="usr"><span id="uname"></span><button type="button" id="sair">Sair</button></div>
+<nav class="nav"><a href="#oportunidades">Oportunidades</a><a href="#funil">Funil de compra</a><a href="#custos">Custo no Brasil</a><a href="#brasil">Preços no Brasil</a><a href="#alertas">Alertas</a><a href="#canais">Canais</a><a href="#equipe">Equipe</a></nav>
+</div>
+</header>
+<div class="beam"></div>
+
+<section class="band" id="oportunidades">
+<div class="in">
+<div class="row"><div><h2>Oportunidades do dia</h2><p class="note" id="run">Aguardando a primeira busca automática.</p></div></div>
+<div class="kpis" id="okpi"></div>
+<div class="tabs" id="otabs"></div>
+<div class="tools">
+<div><label for="of">Filtrar oportunidades</label><input id="of" placeholder="modelo, canal, estado…"></div>
+<div><label for="oc">Categoria</label><select id="oc"><option value="">Todas</option></select></div>
+<div><label for="oo">Ordenar</label><select id="oo"><option value="new">Mais recentes</option><option value="end">Leilão terminando antes</option><option value="price">Menor preço</option><option value="mg">Maior margem no Brasil</option></select></div>
+</div>
+<div id="olist"></div>
+<p class="note">Equipamentos à venda ou em leilão nos EUA. “Comprar: avaliar” coloca o item no funil de compra. Confira preço, estado e histórico de serviço direto com o vendedor.</p>
+</div>
+</section>
+
+<section class="band" id="funil" style="background:var(--pan)">
+<div class="in">
+<div class="row"><div><h2>Funil de compra</h2><p class="note" id="dbst">Conectando ao armazenamento…</p></div>
+<div class="boardnav"><button type="button" class="ghost sm" id="bprev" aria-label="Etapas anteriores">◀</button><button type="button" class="ghost sm" id="bnext" aria-label="Próximas etapas">▶</button><button type="button" id="add">Adicionar equipamento</button></div></div>
+<div class="kpis" id="fkpi"></div>
+<div class="tools"><div><label for="ff">Filtrar funil</label><input id="ff" placeholder="modelo, canal, notas…"></div><div style="flex:0 0 auto"><label for="fd">Descartados</label><select id="fd"><option value="0">Ocultar</option><option value="1">Mostrar</option></select></div></div>
+<div class="board" id="board" tabindex="0" aria-label="Colunas do funil"></div>
+</div>
+</section>
+
+<section class="band" id="custos">
+<div class="in">
+<h2>Custo final no Brasil</h2>
+<p class="note">Escolha um equipamento do funil ou simule livremente. As alíquotas e despesas vêm preenchidas com valores de exemplo: ajuste com seu despachante e salve como padrão.</p>
+<div class="calc">
+<div class="fields">
+<div class="full"><label for="cs">Equipamento</label><select id="cs"></select></div>
+<h3>Nos EUA (US$)</h3>
+<div><label for="c_p">Preço</label><input id="c_p" type="number" min="0" step="100"></div>
+<div><label for="c_d">Embalagem e frete interno</label><input id="c_d" type="number" min="0" step="100"></div>
+<div><label for="c_f">Frete internacional</label><input id="c_f" type="number" min="0" step="100"></div>
+<div><label for="c_s">Seguro (%)</label><input id="c_s" type="number" min="0" step="0.1"></div>
+<div><label for="c_fx">Dólar (R$)</label><input id="c_fx" type="number" min="0" step="0.01"></div>
+<h3>Tributos na importação (%)</h3>
+<div><label for="c_ii">II</label><input id="c_ii" type="number" min="0" step="0.01"></div>
+<div><label for="c_ipi">IPI</label><input id="c_ipi" type="number" min="0" step="0.01"></div>
+<div><label for="c_pis">PIS</label><input id="c_pis" type="number" min="0" step="0.01"></div>
+<div><label for="c_cof">COFINS</label><input id="c_cof" type="number" min="0" step="0.01"></div>
+<div><label for="c_icms">ICMS</label><input id="c_icms" type="number" min="0" step="0.01"></div>
+<h3>No Brasil (R$)</h3>
+<div><label for="c_br">Despachante, armazenagem e frete</label><input id="c_br" type="number" min="0" step="100"></div>
+<div><label for="c_v">Preço de venda esperado</label><input id="c_v" type="number" min="0" step="1000"></div>
+<div class="full act" style="justify-content:flex-start"><button type="button" class="ghost" id="cbr" hidden>Usar preço do Brasil</button><button type="button" id="csave">Salvar no equipamento</button><button type="button" class="ghost" id="cdef">Salvar alíquotas e dólar como padrão</button></div>
+<p class="note full" id="cmsg"></p>
+</div>
+<div>
+<div class="steps" id="csteps"></div>
+<div class="total" id="ctot"></div>
+<p class="note">Cálculo simplificado: CIF = preço + despesas nos EUA + frete + seguro; II, PIS e COFINS sobre o CIF, IPI sobre CIF + II, ICMS “por dentro” sobre a soma. A importação de equipamento médico usado depende de licença de importação e de regras da Anvisa: confirme a viabilidade e as alíquotas do NCM com seu despachante antes de comprar.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="brasil">
+<div class="in">
+<h2>Preços no Brasil</h2>
+<p class="note" style="max-width:80ch">Referências para comparar com o custo de importar. <b>Usado no Brasil</b>: anúncios de revendas nacionais com preço publicado. <b>Novo em compras públicas</b>: preço unitário fechado (homologado) em licitações de hospitais e prefeituras no PNCP; mostra a mediana e a faixa do meio (25% a 75%). Licitação inclui garantia, instalação e às vezes acessórios, então serve de teto, não de preço de usado.</p>
+<div class="tblw"><table class="tbl" id="brt"><thead><tr><th>Equipamento</th><th>Usado no Brasil</th><th>Novo em compras públicas</th><th>Oportunidades nos EUA</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="brn"></p>
+</div>
+</section>
+
+<section class="band" id="alertas" style="background:var(--pan)">
+<div class="in">
+<h2>Alertas</h2>
+<p class="note">Oportunidades que batem com um alerta aparecem com destaque. Nas buscas automáticas, cada oportunidade nova que bater gera um aviso no seu celular.</p>
+<form id="af" class="tools" autocomplete="off">
+<div><label for="a_q">Modelo ou palavras</label><input id="a_q" placeholder="ex.: WaveLight EX500" required></div>
+<div><label for="a_c">Categoria</label><select id="a_c"><option value="">Qualquer</option></select></div>
+<div><label for="a_m">Preço máximo (US$)</label><input id="a_m" type="number" min="0" step="1000"></div>
+<div style="flex:0 0 auto"><button type="submit" class="gr">Criar alerta</button></div>
+</form>
+<div class="alist" id="alist"></div>
+</div>
+</section>
+
+<section class="band" id="canais">
+<div class="in">
+<h2>Canais de venda e revenda</h2>
+<form id="q" autocomplete="off">
+<div class="kw"><label for="kw">Equipamento, marca ou modelo</label><input id="kw" value="WaveLight EX500" placeholder="ex.: Alcon Centurion"></div>
+<div><label for="st">Estado</label><select id="st"></select></div>
+<div><label for="ty">Canais</label><select id="ty"><option value="">Todos</option></select></div>
+<div style="align-self:end"><button type="submit">Buscar nos canais</button></div>
+</form>
+<div class="tabs" id="pre"></div>
+<p class="note" id="qinfo"></p>
+<div id="groups"></div>
+<p class="note">“Buscar no site” abre a busca do próprio canal; “via Google” procura dentro do canal e inclui o estado. Alguns sites pedem cadastro para ver preço ou dar lance.</p>
+</div>
+</section>
+
+<section class="band" id="equipe" style="background:var(--pan)">
+<div class="in">
+<h2>Equipe</h2>
+<p style="max-width:70ch">Cada pessoa entra com o próprio e-mail e senha. Para incluir alguém, crie o usuário no painel do Supabase e adicione o nome na tabela <b>equipe</b> (veja o passo a passo). Todos veem e mexem no mesmo funil, nos mesmos alertas e nas mesmas alíquotas, e cada mudança de etapa fica registrada com o nome de quem fez.</p>
+<p class="note" id="who"></p>
+<h3 style="margin-top:18px">Atividade recente</h3>
+<div class="feed" id="feed"></div>
+</div>
+</section>
+
+<footer class="foot band"><div class="in">
+<p>As oportunidades vêm de uma busca automática feita pelo Claude a cada 2 horas, que grava aqui o que encontra. Marcas e modelos pertencem aos seus fabricantes.</p>
+</div></footer>
+</div>
+
+<dialog id="dlg">
+<form id="ed" method="dialog">
+<h3 class="full" id="dt">Adicionar equipamento</h3>
+<div class="full"><label for="e_t">Equipamento</label><input id="e_t" required placeholder="2017 Alcon WaveLight EX500"></div>
+<div><label for="e_c">Categoria</label><select id="e_c"></select></div>
+<div><label for="e_et">Etapa</label><select id="e_et"></select></div>
+<div><label for="e_ch">Canal</label><select id="e_ch"></select></div>
+<div><label for="e_s">Estado (EUA)</label><select id="e_s"></select></div>
+<div><label for="e_y">Ano</label><input id="e_y" type="number" min="1980" max="2030"></div>
+<div><label for="e_h">Horas / procedimentos</label><input id="e_h" type="number" min="0"></div>
+<div><label for="e_sn">Série / versão de software</label><input id="e_sn"></div>
+<div><label for="e_a">Data do leilão</label><input id="e_a" type="date"></div>
+<div><label for="e_p">Preço atual (US$)</label><input id="e_p" type="number" min="0" step="100"></div>
+<div><label for="e_g">Preço-alvo (US$)</label><input id="e_g" type="number" min="0" step="100"></div>
+<div class="full"><label for="e_u">Link do anúncio</label><input id="e_u" type="url" placeholder="https://"></div>
+<div class="full"><label for="e_n">Notas</label><textarea id="e_n" placeholder="histórico de serviço, contador de pulsos, contato do vendedor…"></textarea></div>
+<div class="act"><button type="button" class="ghost" id="del" hidden>Excluir</button><button type="button" class="ghost" id="cx">Cancelar</button><button type="submit" id="sv">Salvar</button></div>
+</form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
+<script>
+/* Preencha com os dados do seu projeto Supabase (Project Settings > API). A chave "anon public" pode ficar aqui: o acesso aos dados é protegido pelo login. */
+window.COMPRAS_CFG={url:'https://qyapboilwpxxasrsnwia.supabase.co',anon:'sb_publishable__BCBhXcVcbaL23lWFtmnaQ_npodzLla'};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=encodeURIComponent;
+const US=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+const CATS=["Laser excimer","Laser femtossegundo","Laser YAG / fotocoagulador","Facoemulsificador","Vitrectomia","Microscópio cirúrgico","OCT","Campímetro","Retinógrafo","Biômetro","Refração e diagnóstico","Imagem e guia cirúrgico","Peças","Outro"];
+const ET=["Avaliando","Cotação pedida","Inspeção","Negociando","Comprado","Em importação","Entregue","Descartado"];
+const OLD={"Ativo":"Avaliando","Leilão agendado":"Avaliando","Negociando":"Negociando","Comprado":"Comprado","Vendido para outro":"Descartado","Descartado":"Descartado"};
+const TYPES={auc:"Leilões e liquidações de clínicas",mkt:"Marketplaces médicos",dlr:"Revendas oftálmicas especializadas"};
+const CH=[
+ {n:"DOTmed Auctions",t:"auc",d:"dotmed.com",x:"Leilões diários de equipamentos médicos, inclusive lotes de clínicas oftálmicas",g:"auction"},
+ {n:"Centurion Service Group",t:"auc",d:"centurionservice.com",x:"Liquidações de hospitais e centros oftálmicos"},
+ {n:"Auction Advisors",t:"auc",nm:"Auction Advisors medical",x:"Leilões de encerramento de clínicas e centros cirúrgicos"},
+ {n:"Rasmus Auctions",t:"auc",d:"rasmus.com",x:"Leilões online de consultórios e clínicas"},
+ {n:"BidSpotter",t:"auc",d:"bidspotter.com",x:"Catálogos de leilões de várias leiloeiras"},
+ {n:"Proxibid",t:"auc",d:"proxibid.com",x:"Lances online em leilões médicos",u:q=>`https://www.proxibid.com/asp/SearchAdvanced_i.asp?searchTerm=${E(q)}`},
+ {n:"HiBid",t:"auc",d:"hibid.com",x:"Agregador de leiloeiras regionais"},
+ {n:"GovDeals",t:"auc",d:"govdeals.com",x:"Surplus de hospitais públicos e universidades",u:q=>`https://www.govdeals.com/en/search?kWord=${E(q)}`},
+ {n:"GSA Auctions",t:"auc",d:"gsaauctions.gov",x:"Surplus federal, inclusive hospitais VA"},
+ {n:"Clínicas fechando ou trocando",t:"auc",nm:"ophthalmology practice closing OR liquidation equipment sale",x:"Clínicas e centros cirúrgicos vendendo o parque de equipamentos"},
+ {n:"DOTmed",t:"mkt",d:"dotmed.com",x:"Maior marketplace de equipamentos médicos usados dos EUA"},
+ {n:"eBay",t:"mkt",d:"ebay.com",x:"Leilão e compra direta, filtro de usados",u:q=>`https://www.ebay.com/sch/i.html?_nkw=${E(q)}&LH_ItemCondition=3000`},
+ {n:"Bimedis",t:"mkt",d:"bimedis.com",x:"Marketplace internacional de equipamentos médicos"},
+ {n:"Medwow",t:"mkt",d:"medwow.com",x:"Classificados de equipamentos médicos usados"},
+ {n:"Facebook Marketplace",t:"mkt",d:"facebook.com/marketplace",x:"Médicos e clínicas vendendo direto; exige login",u:q=>`https://www.facebook.com/marketplace/search/?query=${E(q)}`},
+ {n:"Ophthalmic Assets",t:"dlr",d:"ophthalmicassets.com",x:"Estoque de equipamentos oftálmicos usados"},
+ {n:"Laser Locators",t:"dlr",nm:"\"Laser Locators\"",x:"Lasers oftálmicos e diagnóstico recondicionados (Flórida)"},
+ {n:"Method Medical Traders",t:"dlr",nm:"\"Method Medical Traders\"",x:"Corretora com excimer e faco na DOTmed"},
+ {n:"I Global Services",t:"dlr",nm:"\"I Global Services\" ophthalmic",x:"Equipamentos oftálmicos seminovos (Califórnia)"},
+ {n:"FB Eye Equipments",t:"dlr",nm:"\"FB Eye Equipments\"",x:"Equipamentos oftálmicos (Miami)"},
+ {n:"Optimetrics",t:"dlr",nm:"Optimetrics ophthalmic",x:"Equipamentos oftálmicos usados"},
+ {n:"Seminovos de fábrica",t:"dlr",nm:"\"certified pre-owned\" OR \"manufacturer refurbished\" ophthalmic",x:"Programas certificados de fabricantes e distribuidores"}
+];
+const PRE=["WaveLight EX500","WaveLight FS200","LenSx","IntraLase iFS","Alcon Centurion","Alcon Infiniti","Alcon Constellation","Zeiss OPMI Lumera","Zeiss Visulas YAG","Humphrey Field Analyzer","Cirrus HD-OCT","Zeiss Visucam","Nidek AFC-330","Alcon Verion"];
+/* valores de exemplo, editáveis e salvos em config/custos */
+const DEF={fx:5.5,seg:1,ii:14,ipi:0,pis:2.1,cof:9.65,icms:18,br:15000,frete:4500,desp:1500};
+
+const opt=(a,blank)=>(blank!=null?`<option value="">${blank}</option>`:'')+a.map(s=>`<option>${esc(s)}</option>`).join('');
+$('st').innerHTML=opt(US,'Todos os estados');
+$('ty').innerHTML+=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('pre').innerHTML=PRE.map(p=>`<button type="button" class="sm" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+$('e_s').innerHTML=opt(US,'—');$('e_c').innerHTML=opt(CATS);$('e_et').innerHTML=opt(ET);
+$('oc').innerHTML+=opt(CATS);$('a_c').innerHTML+=opt(CATS);
+$('e_ch').innerHTML=opt(CH.map(c=>c.n))+'<option>Outro</option>';
+
+const usd=n=>n==null||n===''||isNaN(n)?'—':'US$ '+Math.round(Number(n)).toLocaleString('pt-BR');
+const brl=n=>n==null||isNaN(n)?'—':'R$ '+Math.round(n).toLocaleString('pt-BR');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
+const dfmt=s=>{if(!s)return'';const[y,m,d]=String(s).slice(0,10).split('-');return `${d}/${m}/${y}`};
+const okUrl=u=>/^https:\/\//i.test(u||'');
+const num=v=>v===''||v==null?null:Number(v);
+
+let db=null,user=null,me=null,names={};
+let opps=[],meta=null,otab='all',rows=[],alerts=[],cfg={...DEF},editId=null;
+const nm=id=>id?(names[id]||'Alguém'):'';
+async function loadNames(ids){if(!user)return;ids=[...new Set(ids.filter(i=>i&&!(i in names)))];if(!ids.length)return;try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=ps?.[i]?.name||'Alguém');drawBoard();drawFeed()}catch(e){}}
+
+/* ---------- preços no Brasil ---------- */
+const TIPOS=[['excimer',/excimer|visx|ex ?500|ec-?5000|mel ?[89]0|amaris|esiris|allegretto/i],['femto',/femto|lensx|intralase|fs ?200|fs ?60|visumax|ldv|victus|catalys/i],['vitreo',/vitre|constellation|accurus/i],['faco',/faco|phaco|centurion|infiniti|whitestar|signature|stellaris|sovereign|intuitiv|laureate|legion/i],['oct',/\boct|cirrus|spectralis|maestro|triton|tom[oó]graf/i],['campo',/camp[ií]metr|humphrey|\bhfa|matrix|\bfdt|campo visual|octopus/i],['bio',/iol ?master|bi[oô]metr|lenstar|argos|pacscan|a-?scan/i],['topo',/top[oó]graf|atlas|opd|pentacam|galilei/i],['arref',/autorrefr|auto ?refr|\bkr-|\bark|tonoref|\brm-|easyref/i],['lenso',/lens[oô]metr|\blm-|visulens|al ?500/i],['foto',/fotocoag|532|pascal|photocoag/i],['yag',/\byag|ultra q|super q|yc-|selecta|\bslt/i],['micro',/microsc|opmi|lumera|\bm ?[0-9]{3}\b|oms/i],['lampada',/l[aâ]mpada de fenda|bm ?900|slit/i],['tono',/ton[oô]metr|tono-?pen|icare/i],['retino',/retin|visucam|optos|daytona|trc|fundus|eidon/i]];
+const CAT2T={'Laser excimer':'excimer','Laser femtossegundo':'femto','Facoemulsificador':'faco','Vitrectomia':'vitreo','Microscópio cirúrgico':'micro','OCT':'oct','Campímetro':'campo','Retinógrafo':'retino','Biômetro':'bio','Laser YAG / fotocoagulador':'yag'};
+let br={};
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const tipoOf=o=>{const t=o.titulo||'';const m=TIPOS.find(([,rx])=>rx.test(t));return m?m[0]:(CAT2T[o.cat]||null)};
+function brRef(o){
+ const k=tipoOf(o),d=k&&br[k];
+ const own=o.br&&o.br.p?{...o.br,own:1}:null;
+ const t=nrm(o.titulo);
+ const model=own||(d?.usados||[]).find(u=>u.kw&&nrm(u.kw).split(/\s+/).every(w=>t.includes(w)))||null;
+ const ref=model?model.p:null;
+ return {k,d,model,ref,novo:d?.novo||null};
+}
+const fmtK=n=>n>=1e6?'R$ '+(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':'R$ '+Math.round(n/1000).toLocaleString('pt-BR')+' mil';
+const mgOf=o=>{const r=brRef(o);if(!r.ref||!o.preco)return null;const c=itemCost(o).total;return {m:r.ref-c,pct:(r.ref-c)/r.ref,c}};
+function brBox(o){
+ const r=brRef(o);if(!r.k)return'';
+ const L=[];
+ if(r.model)L.push(`<span><b>Usado no Brasil:</b> ${esc(brl(r.model.p))} · ${okUrl(r.model.url)?`<a href="${esc(r.model.url)}" target="_blank" rel="noopener">${esc(r.model.t||'anúncio')} (${esc(r.model.fonte||'')})</a>`:esc((r.model.t||'')+' '+(r.model.fonte||''))}</span>`);
+ else if(r.d?.usados?.length)L.push(`<span class="meta">Sem usado do mesmo modelo no Brasil; outros ${esc(r.d.nome.toLowerCase())}s usados: ${r.d.usados.map(u=>esc(fmtK(u.p))).join(', ')}</span>`);
+ if(r.novo)L.push(`<span class="meta">Novo em compras públicas: mediana ${esc(fmtK(r.novo.med))} (${r.novo.n} compras)</span>`);
+ const g=mgOf(o);
+ if(g)L.push(`<span class="mg ${g.m>=0?'down':'up'}">${g.m>=0?'Margem':'Prejuízo'} ≈ ${esc(brl(Math.abs(g.m)))} (${(g.pct*100).toFixed(0)}%) vendendo pelo usado no Brasil</span>`);
+ return L.length?`<div class="brx">${L.join('')}</div>`:'';
+}
+function drawBr(){
+ const ks=TIPOS.map(([k])=>k).filter(k=>br[k]);
+ if(!ks.length){$('brt').querySelector('tbody').innerHTML=`<tr><td colspan="4" class="meta">Os preços do Brasil aparecem aqui depois da primeira pesquisa.</td></tr>`;return}
+ const live=opps.filter(x=>!x.oculto);
+ $('brt').querySelector('tbody').innerHTML=ks.map(k=>{const d=br[k],n=d.novo,us=live.filter(o=>tipoOf(o)===k);
+  return `<tr><td data-l="Equipamento"><b>${esc(d.nome)}</b></td>
+  <td data-l="Usado no Brasil">${d.usados?.length?`<ul>${d.usados.map(u=>`<li>${okUrl(u.url)?`<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.t)}</a>`:esc(u.t)} <span class="n">${esc(brl(u.p))}</span> <span class="meta">${esc(u.fonte||'')}</span></li>`).join('')}</ul>`:'<span class="meta">nenhum anúncio com preço encontrado</span>'}</td>
+  <td data-l="Novo em compras públicas" class="n">${n?`<b>${esc(brl(n.med))}</b><br><span class="meta">${esc(fmtK(n.p25))} a ${esc(fmtK(n.p75))} · ${n.n} compras desde ${esc(String(n.desde).split('-').reverse().join('/'))}</span>${(n.ex||[]).slice(0,1).map(e=>okUrl(e.url)?`<br><a class="meta" href="${esc(e.url)}" target="_blank" rel="noopener">ver uma licitação</a>`:'').join('')}`:'<span class="meta">sem compras públicas suficientes</span>'}</td>
+  <td data-l="Oportunidades nos EUA" class="n">${us.length?(()=>{const ps=us.map(o=>o.preco).filter(x=>x!=null&&x>0);return `${us.length} · ${ps.length?'a partir de '+esc(usd(Math.min(...ps))):'<span class="meta">sem preço publicado</span>'}`})():'<span class="meta">nenhuma agora</span>'}</td></tr>`}).join('');
+ const up=ks.map(k=>br[k].atualizado).filter(Boolean).sort().pop();
+ $('brn').textContent=up?`Preços do Brasil atualizados em ${dfmt(up)}. Mercado Livre e OLX bloqueiam leitura automática: confira lá também antes de definir o preço de venda.`:'';
+}
+
+/* ---------- custo ---------- */
+function cost(x){
+ const p=+x.preco||0,d=+x.desp||0,f=+x.frete||0,fx=+x.fx||0;
+ const seg=(p+f)*(+x.seg||0)/100,cif=p+d+f+seg,c=cif*fx;
+ const ii=c*(+x.ii||0)/100,ipi=(c+ii)*(+x.ipi||0)/100,pis=c*(+x.pis||0)/100,cof=c*(+x.cof||0)/100;
+ const ic=(+x.icms||0)/100,base=c+ii+ipi+pis+cof,icms=ic<1?base*ic/(1-ic):0;
+ const total=base+icms+(+x.br||0);
+ const v=+x.venda||0,m=v?v-total:null;
+ return {p,d,f,seg,cif,c,ii,ipi,pis,cof,icms,br:+x.br||0,total,v,m,pct:v?m/v:null,fx};
+}
+const itemCost=r=>cost({...cfg,preco:r.preco,desp:r.desp??cfg.desp,frete:r.frete??cfg.frete,venda:r.venda});
+
+/* ---------- alertas ---------- */
+const hit=(a,o)=>{const t=(o.titulo||'').toLowerCase();return String(a.q||'').toLowerCase().split(/\s+/).filter(Boolean).every(w=>t.includes(w))&&(!a.cat||a.cat===o.cat)&&(a.max==null||(o.preco!=null&&o.preco<=a.max))};
+const isAl=o=>alerts.some(a=>hit(a,o));
+function drawAlerts(){
+ const live=opps.filter(o=>!o.oculto);
+ if(!alerts.length){$('alist').innerHTML=`<div class="empty"><h3>Nenhum alerta ainda</h3><p>Crie um alerta com o modelo que você procura e, se quiser, um preço máximo.</p></div>`;return}
+ $('alist').innerHTML=alerts.map(a=>{const n=live.filter(o=>hit(a,o)).length;return `<div class="arule"><div><b>${esc(a.q)}</b> <span class="meta">${esc(a.cat||'qualquer categoria')}${a.max!=null?' · até '+esc(usd(a.max)):''}${a.por?' · criado por '+esc(nm(a.por)):''}</span></div><div class="act" style="margin:0;padding:0"><span class="tag ${n?'al':''}">${n} oportunidade${n===1?'':'s'}</span><button type="button" class="ghost sm" data-ax="${esc(a.id)}">Excluir</button></div></div>`}).join('');
+}
+$('af').addEventListener('submit',async e=>{
+ e.preventDefault();const q=$('a_q').value.trim();if(!q)return;
+ const d={q,cat:$('a_c').value,max:num($('a_m').value),por:me,criado:Date.now()};
+ const id='a'+Date.now().toString(36);
+ try{if(db)await db.doc('alerts/'+id).set(d);else{alerts.push({...d,id});drawAll()}$('af').reset()}catch(err){$('cmsg').textContent='Não foi possível criar o alerta: '+(err?.message||err)}
+});
+$('alist').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ax]');if(!b)return;
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar';return}
+ const id=b.dataset.ax;try{if(db)await db.doc('alerts/'+id).delete();else{alerts=alerts.filter(a=>a.id!==id);drawAll()}}catch(err){}
+});
+
+/* ---------- oportunidades ---------- */
+const TABS=[['all','Todas'],['new','Novas hoje'],['al','Batem com alertas'],['end','Leilão em 7 dias'],['hid','Descartadas']];
+$('otabs').innerHTML=TABS.map(([k,v])=>`<button type="button" class="sm" data-t="${k}" aria-pressed="${k===otab}">${v}</button>`).join('');
+$('otabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;otab=t;$('otabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));drawOpps()});
+['of','oc','oo'].forEach(i=>$(i).addEventListener('input',drawOpps));
+function drawOpps(){
+ const t=today(),w=addDays(t,7),live=opps.filter(o=>!o.oculto);
+ const nw=live.filter(o=>o.data===t),end=live.filter(o=>o.fim&&o.fim>=t&&o.fim<=w),al=live.filter(isAl);
+ $('okpi').innerHTML=[[nw.length,'novas hoje','g'],[live.length,'na lista'],[al.length,'batem com seus alertas',al.length?'h':''],[end.length,'leilões terminando em 7 dias',end.length?'h':'']].map(([b,s,c])=>`<div class="${c||''}"><b>${b}</b><span>${s}</span></div>`).join('');
+ if(meta&&meta.at)$('run').textContent=`Última busca automática: ${dfmt(meta.at)}${meta.hora?' às '+meta.hora:''} · ${meta.novas??0} novas · ${meta.fontes??'—'} canais verificados`;
+ const f=$('of').value.toLowerCase(),c=$('oc').value,so=$('oo').value;
+ let l=(otab==='hid'?opps.filter(o=>o.oculto):live).filter(o=>(otab!=='new'||o.data===t)&&(otab!=='al'||isAl(o))&&(otab!=='end'||(o.fim&&o.fim>=t&&o.fim<=w))&&(!c||o.cat===c)&&(!f||[o.titulo,o.canal,o.local,o.resumo,o.cat].join(' ').toLowerCase().includes(f)));
+ const S={new:(a,b)=>String(b.data||'').localeCompare(String(a.data||'')),end:(a,b)=>String(a.fim||'9').localeCompare(String(b.fim||'9')),price:(a,b)=>(a.preco??1e12)-(b.preco??1e12),mg:(a,b)=>(mgOf(b)?.pct??-9)-(mgOf(a)?.pct??-9)};
+ l.sort(S[so]);
+ const inF=new Set(rows.map(r=>r.url).filter(Boolean));
+ if(!opps.length){$('olist').innerHTML=`<div class="empty"><h3>A lista de oportunidades ainda está vazia</h3><p>A busca automática grava aqui o que encontrar de lasers, faco, vitrectomia, microscópios, OCT e diagnóstico.</p></div>`;return}
+ if(!l.length){$('olist').innerHTML=`<div class="empty"><h3>Nada neste filtro</h3><p>Troque a aba ou limpe o filtro.</p></div>`;return}
+ $('olist').innerHTML=`<div class="opps">${l.map(o=>{const a=isAl(o);return `<article class="op ${a?'al':o.data===t?'new':''}">
+ <div class="hd">${a?'<span class="tag al">alerta</span>':''}${o.data===t?'<span class="tag nw">nova</span>':''}${o.fim&&o.fim>=t&&o.fim<=w?`<span class="tag end">termina ${esc(dfmt(o.fim))}</span>`:''}<span class="tag">${esc(o.cat||'')}</span></div>
+ <h3>${esc(o.titulo)}</h3>
+ <div class="pr">${o.preco!=null?esc(usd(o.preco)):'<span class="meta">preço sob consulta</span>'}${o.preco?` <span class="meta">custo no Brasil ≈ ${esc(brl(itemCost(o).total))}</span>`:''}</div>
+ <div class="meta">${esc(o.canal||'')}${o.local?' · '+esc(o.local):''} · encontrada ${esc(dfmt(o.data))}</div>
+ ${o.resumo?`<p class="rs">${esc(o.resumo)}</p>`:''}
+ ${brBox(o)}
+ <div class="act">${okUrl(o.url)?`<a href="${esc(o.url)}" target="_blank" rel="noopener">Abrir anúncio</a>`:''}${otab==='hid'?`<button type="button" class="ghost sm" data-u="${esc(o.id)}">Restaurar</button>`:inF.has(o.url)?'<span class="tag">no funil</span>':`<button type="button" class="sm" data-w="${esc(o.id)}">Comprar: avaliar</button><button type="button" class="ghost sm" data-h="${esc(o.id)}">Descartar</button>`}</div>
+ </article>`}).join('')}</div>`;
+}
+$('olist').addEventListener('click',async e=>{
+ const d=e.target.dataset,id=d.w||d.h||d.u;if(!id)return;
+ const o=opps.find(x=>x.id===id);if(!o)return;
+ try{
+  if(d.h||d.u){const v=!!d.h;if(db)await db.doc('opps/'+id).update({oculto:v});else{o.oculto=v;drawOpps()}}
+  if(d.w){e.target.disabled=true;await saveItem(null,{titulo:o.titulo,cat:o.cat||'Outro',canal:CH.some(c=>c.n===o.canal)?o.canal:'Outro',estado:US.find(s=>(o.local||'').includes(s))||'',preco:o.preco??null,url:o.url,leilao:o.fim||'',notas:[o.local,o.resumo].filter(Boolean).join(' · '),etapa:'Avaliando'});$('funil').scrollIntoView()}
+ }catch(err){$('run').textContent='Não foi possível salvar: '+(err?.message||err)}
+});
+
+/* ---------- funil ---------- */
+const etapa=r=>ET.includes(r.etapa)?r.etapa:(OLD[r.status]||'Avaliando');
+const first=r=>(r.hist&&r.hist.length?r.hist[0].p:r.preco);
+const chg=r=>{const f=first(r);return f&&r.preco!=null?(r.preco-f)/f:0};
+['ff','fd'].forEach(i=>$(i).addEventListener('input',drawBoard));
+function drawBoard(){
+ const act=rows.filter(r=>!['Entregue','Descartado'].includes(etapa(r)));
+ const neg=act.filter(r=>['Negociando','Comprado','Em importação'].includes(etapa(r)));
+ const yr=String(new Date().getFullYear());
+ const bought=rows.filter(r=>['Comprado','Em importação','Entregue'].includes(etapa(r))&&(r.mov||[]).some(m=>['Comprado','Em importação','Entregue'].includes(m.e)&&String(m.d).startsWith(yr)));
+ const ms=act.map(r=>itemCost(r)).filter(c=>c.pct!=null);
+ $('fkpi').innerHTML=[[act.length,'em andamento'],[brl(neg.reduce((s,r)=>s+(r.preco?itemCost(r).total:0),0)),'custo no Brasil em negociação e compra'],[bought.length,'compradas em '+yr,'g'],[ms.length?(ms.reduce((s,c)=>s+c.pct,0)/ms.length*100).toFixed(0)+'%':'—','margem média estimada']].map(([b,s,c])=>`<div class="${c||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ const f=$('ff').value.toLowerCase(),showD=$('fd').value==='1';
+ const cols=ET.filter(e=>showD||e!=='Descartado');
+ const list=rows.filter(r=>!f||[r.titulo,r.canal,r.notas,r.sn,r.estado,r.cat].join(' ').toLowerCase().includes(f));
+ if(!rows.length){$('board').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>O funil está vazio</h3><p>Clique em “Comprar: avaliar” numa oportunidade ou em “Adicionar equipamento”.</p></div>`;return}
+ $('board').innerHTML=cols.map(e=>{const it=list.filter(r=>etapa(r)===e).sort((a,b)=>(b.criado||0)-(a.criado||0));const i=ET.indexOf(e);return `<div class="col"><h3>${e}<small>${it.length}</small></h3>${it.map(r=>{const c=itemCost(r),ch=chg(r),lm=(r.mov||[]).slice(-1)[0];return `<div class="card">
+ <b>${okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}</a>`:esc(r.titulo)}</b>
+ <span class="meta">${esc(r.cat||'')}${r.canal?' · '+esc(r.canal):''}${r.estado?' · '+esc(r.estado):''}</span>
+ <div class="nums"><span>${esc(usd(r.preco))}${ch?` <span class="${ch<0?'down':'up'}">${ch<0?'▼':'▲'}${Math.abs(ch*100).toFixed(0)}%</span>`:''}</span><span>${r.preco?esc(brl(c.total)):''}</span></div>
+ ${c.pct!=null&&r.preco?`<span class="meta">margem ${esc(brl(c.m))} (${(c.pct*100).toFixed(0)}%)</span>`:''}
+ ${(()=>{const x=brRef(r);return x.ref&&!r.venda?`<span class="meta">usado no Brasil ${esc(brl(x.ref))}</span>`:''})()}
+ ${r.leilao?`<span class="meta">leilão ${esc(dfmt(r.leilao))}</span>`:''}
+ ${lm?`<span class="meta">${esc(dfmt(lm.d))}${lm.por?' · '+esc(nm(lm.por)):''}</span>`:''}
+ <div class="mv"><button type="button" class="ghost" data-m="${esc(r.id)}" data-to="${i-1}" ${i===0?'disabled':''} aria-label="Voltar etapa">◀</button><button type="button" class="ghost" data-m="${esc(r.id)}" data-to="${i+1}" ${i>=ET.length-2?'disabled':''} aria-label="Avançar etapa">▶</button><button type="button" class="ghost" data-e="${esc(r.id)}">Editar</button><button type="button" class="ghost" data-k="${esc(r.id)}">Custo</button></div>
+ </div>`}).join('')}</div>`}).join('');
+}
+const step=d=>{const b=$('board');b.scrollBy({left:d*(b.querySelector('.col')?.offsetWidth+12||260),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('bprev').onclick=()=>step(-1);$('bnext').onclick=()=>step(1);
+$('board').addEventListener('keydown',e=>{if(e.target!==$('board'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+$('board').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.e)return openEd(rows.find(r=>r.id===d.e));
+ if(d.k){$('cs').value=d.k;fillCalc();$('custos').scrollIntoView();return}
+ if(d.m){const r=rows.find(x=>x.id===d.m),to=ET[+d.to];if(!r||!to)return;b.disabled=true;
+  const mov=[...(r.mov||[]),{e:to,d:today(),por:me}];
+  try{if(db)await db.doc('listings/'+r.id).update({etapa:to,mov});else{r.etapa=to;r.mov=mov;drawAll()}}catch(err){$('dbst').textContent='Não foi possível mover: '+(err?.message||err);b.disabled=false}}
+});
+
+/* ---------- editar ---------- */
+const F={titulo:'e_t',cat:'e_c',etapa:'e_et',canal:'e_ch',estado:'e_s',ano:'e_y',horas:'e_h',sn:'e_sn',leilao:'e_a',preco:'e_p',alvo:'e_g',url:'e_u',notas:'e_n'};
+const NUM=['ano','horas','preco','alvo'];
+function openEd(r){
+ editId=r?r.id:null;$('dt').textContent=r?'Editar equipamento':'Adicionar equipamento';$('del').hidden=!r;
+ for(const[k,i]of Object.entries(F))$(i).value=r?(k==='etapa'?etapa(r):(r[k]??'')):'';
+ if(!r){$('e_et').value='Avaliando';$('e_c').value=CATS[0];$('e_ch').value=CH[0].n}
+ $('dlg').showModal();
+}
+async function saveItem(old,d){
+ const hist=old?[...(old.hist||[])]:[];
+ if(d.preco!=null&&(!hist.length||hist[hist.length-1].p!==d.preco))hist.push({d:today(),p:d.preco});
+ const mov=old?[...(old.mov||[])]:[];
+ if(!old||etapa(old)!==d.etapa)mov.push({e:d.etapa,d:today(),por:me});
+ const id=old?old.id:('l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+ const {id:_x,...rest}=d,doc={...rest,hist,mov};
+ if(old){if(db)await db.doc('listings/'+id).update(doc);else{Object.assign(old,doc);drawAll()}}
+ else{doc.criado=Date.now();doc.por=me;if(db)await db.doc('listings/'+id).set(doc);else{rows.push({...doc,id});drawAll()}}
+}
+$('add').addEventListener('click',()=>openEd(null));
+$('cx').addEventListener('click',()=>$('dlg').close());
+$('ed').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const d={};for(const[k,i]of Object.entries(F)){const v=$(i).value.trim();d[k]=NUM.includes(k)?num(v):v}
+ $('sv').disabled=true;
+ try{await saveItem(editId&&rows.find(r=>r.id===editId),d);$('dlg').close()}catch(err){$('dbst').textContent='Não foi possível salvar: '+(err?.message||err)}
+ $('sv').disabled=false;
+});
+$('del').addEventListener('click',async()=>{
+ if($('del').dataset.c!=='1'){$('del').dataset.c='1';$('del').textContent='Confirmar exclusão';return}
+ try{if(db)await db.doc('listings/'+editId).delete();else{rows=rows.filter(r=>r.id!==editId);drawAll()}$('dlg').close()}catch(err){$('dbst').textContent='Não foi possível excluir: '+(err?.message||err)}
+});
+$('dlg').addEventListener('close',()=>{$('del').dataset.c='';$('del').textContent='Excluir'});
+
+/* ---------- calculadora ---------- */
+const CF={preco:'c_p',desp:'c_d',frete:'c_f',seg:'c_s',fx:'c_fx',ii:'c_ii',ipi:'c_ipi',pis:'c_pis',cof:'c_cof',icms:'c_icms',br:'c_br',venda:'c_v'};
+function fillSel(){
+ const cur=$('cs').value;
+ const it=rows.filter(r=>etapa(r)!=='Descartado');
+ $('cs').innerHTML='<option value="">Simulação livre</option>'+it.map(r=>`<option value="${esc(r.id)}">${esc(r.titulo)} · ${esc(etapa(r))}</option>`).join('');
+ if(it.some(r=>r.id===cur))$('cs').value=cur;
+ $('csave').disabled=!$('cs').value;
+}
+function fillCalc(){
+ const r=rows.find(x=>x.id===$('cs').value);
+ const v={...cfg,preco:r?r.preco:($('c_p').value||''),desp:r?(r.desp??cfg.desp):cfg.desp,frete:r?(r.frete??cfg.frete):cfg.frete,venda:r?(r.venda??''):($('c_v').value||'')};
+ for(const[k,i]of Object.entries(CF))$(i).value=v[k]??'';
+ $('csave').disabled=!r;$('cmsg').textContent='';
+ const x=r?brRef(r):null;$('cbr').hidden=!(x&&x.ref);$('cbr').dataset.v=x&&x.ref?x.ref:'';$('cbr').textContent=x&&x.ref?`Usar preço do Brasil (${brl(x.ref)})`:'Usar preço do Brasil';
+ drawCalc();
+}
+function drawCalc(){
+ const x={};for(const[k,i]of Object.entries(CF))x[k]=$(i).value;
+ const c=cost(x),T=c.total||1;
+ const st=[['Preço do equipamento',c.p*c.fx,''],['Despesas nos EUA',c.d*c.fx,''],['Frete internacional',c.f*c.fx,''],['Seguro',c.seg*c.fx,''],['II',c.ii,'tx'],['IPI',c.ipi,'tx'],['PIS',c.pis,'tx'],['COFINS',c.cof,'tx'],['ICMS',c.icms,'tx'],['Despesas no Brasil',c.br,'br']];
+ $('csteps').innerHTML=st.map(([n,v,k])=>`<div class="step ${k}"><span>${n}</span><i style="width:${Math.max(0,v/T*100)}%"></i><span>${esc(brl(v))}</span></div>`).join('');
+ const tx=c.ii+c.ipi+c.pis+c.cof+c.icms;
+ $('ctot').innerHTML=`<div><b>${esc(brl(c.total))}</b><span>custo total no Brasil</span></div><div><b>${esc(brl(tx))}</b><span>tributos (${c.total?(tx/c.total*100).toFixed(0):0}% do custo)</span></div><div><b class="${c.m==null?'':c.m>=0?'down':'up'}">${c.m==null?'—':esc(brl(c.m))}</b><span>${c.pct==null?'informe o preço de venda':'margem de '+(c.pct*100).toFixed(1)+'%'}</span></div>`;
+}
+Object.values(CF).forEach(i=>$(i).addEventListener('input',drawCalc));
+$('cbr').addEventListener('click',()=>{$('c_v').value=$('cbr').dataset.v;drawCalc()});
+$('cs').addEventListener('change',fillCalc);
+$('csave').addEventListener('click',async()=>{
+ const r=rows.find(x=>x.id===$('cs').value);if(!r)return;
+ const d={preco:num($('c_p').value),desp:num($('c_d').value),frete:num($('c_f').value),venda:num($('c_v').value)};
+ try{await saveItem(r,{...r,...d,etapa:etapa(r)});$('cmsg').textContent='Salvo no equipamento.'}catch(err){$('cmsg').textContent='Não foi possível salvar: '+(err?.message||err)}
+});
+$('cdef').addEventListener('click',async()=>{
+ const d={};['fx','seg','ii','ipi','pis','cof','icms','br'].forEach(k=>d[k]=num($(CF[k]).value)??DEF[k]);
+ d.frete=num($('c_f').value)??DEF.frete;d.desp=num($('c_d').value)??DEF.desp;
+ try{if(db)await db.doc('config/custos').set(d);else{cfg={...cfg,...d};drawAll()}$('cmsg').textContent='Padrão salvo para toda a equipe.'}catch(err){$('cmsg').textContent='Não foi possível salvar: '+(err?.message||err)}
+});
+
+/* ---------- canais ---------- */
+const gq=(c,q,st)=>`https://www.google.com/search?q=${E(`${c.d?'site:'+c.d:c.nm} ${c.g||''} ${q}${st?' '+st:''}`.replace(/\s+/g,' ').trim())}`;
+function drawChannels(){
+ const q=$('kw').value.trim()||'ophthalmic equipment',st=$('st').value,ty=$('ty').value;
+ $('qinfo').textContent=`Busca: “${q}”${st?' em '+st:' em todos os estados'} · ${CH.filter(c=>!ty||c.t===ty).length} canais`;
+ $('groups').innerHTML=Object.entries(TYPES).filter(([k])=>!ty||k===ty).map(([k,v])=>{const list=CH.filter(c=>c.t===k);
+  return `<div class="grp"><h3>${v}<small>${list.length} canais</small></h3><div class="cards">${list.map(c=>`<div class="ch"><b>${esc(c.n)}</b><span>${esc(c.x)}</span><div class="lk">${c.u?`<a href="${esc(c.u(q))}" target="_blank" rel="noopener">Buscar no site</a>`:''}<a class="${c.u?'g':''}" href="${esc(gq(c,q,st))}" target="_blank" rel="noopener">${c.u?'via Google':'Buscar via Google'}</a></div></div>`).join('')}</div></div>`}).join('');
+}
+$('q').addEventListener('submit',e=>{e.preventDefault();drawChannels()});
+$('st').addEventListener('change',drawChannels);$('ty').addEventListener('change',drawChannels);
+$('pre').addEventListener('click',e=>{const p=e.target.dataset.p;if(p){$('kw').value=p;drawChannels()}});
+
+/* ---------- equipe ---------- */
+function drawFeed(){
+ const ev=[];rows.forEach(r=>(r.mov||[]).forEach((m,i)=>ev.push({...m,t:r.titulo,i,c:r.criado||0})));
+ ev.sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.c-a.c||b.i-a.i);
+ const top=ev.slice(0,10);
+ loadNames(top.map(m=>m.por));
+ $('feed').innerHTML=top.length?top.map(m=>`<div><b>${esc(nm(m.por)||'Alguém')}</b> colocou <b>${esc(m.t)}</b> em ${esc(m.e)} · <span class="meta">${esc(dfmt(m.d))}</span></div>`).join(''):'<p class="meta">Nenhuma movimentação no funil ainda.</p>';
+}
+
+function drawAll(){fillSel();drawOpps();drawBr();drawBoard();drawAlerts();drawFeed();
+ if(!$('cs').value&&!$('c_ii').value)fillCalc();else drawCalc();
+ loadNames([...rows.flatMap(r=>(r.mov||[]).map(m=>m.por)),...alerts.map(a=>a.por)]);
+}
+drawChannels();drawAll();
+
+const tm=null;
+/* ---------- Supabase: login e dados ---------- */
+const CFG=window.COMPRAS_CFG||{};
+async function boot(){
+ const gate=$('gate'),app=$('app'),msg=(t,ok)=>{$('l_m').textContent=t;$('l_m').className='msg'+(ok?' ok':'')};
+ if(!CFG.url||!CFG.anon||!window.supabase){msg('Sistema ainda não configurado: faltam o endereço e a chave pública do Supabase.');return}
+ const sb=window.supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ let mode='login';
+ const setMode=m=>{mode=m;$('l_pw').hidden=m!=='login';$('l_p').required=m==='login';$('l_np').hidden=m!=='nova';$('l_n').required=m==='nova';$('l_e').closest('div').hidden=m==='nova';$('l_e').required=m!=='nova';$('l_b').textContent=m==='login'?'Entrar':m==='nova'?'Salvar nova senha':'Enviar link por e-mail';$('l_f').textContent=m==='login'?'Esqueci a senha':'Voltar para o login'};
+ $('l_f').onclick=()=>{setMode(mode==='login'?'esqueci':'login');msg('')};
+ $('lg').addEventListener('submit',async e=>{
+  e.preventDefault();$('l_b').disabled=true;msg('');
+  try{
+   if(mode==='login'){const{error}=await sb.auth.signInWithPassword({email:$('l_e').value.trim(),password:$('l_p').value});if(error)throw error}
+   else if(mode==='esqueci'){const{error}=await sb.auth.resetPasswordForEmail($('l_e').value.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;msg('Se o e-mail estiver cadastrado, chega um link para criar uma nova senha.',1)}
+   else{const{error}=await sb.auth.updateUser({password:$('l_n').value});if(error)throw error;msg('Senha alterada.',1);setMode('login')}
+  }catch(err){msg(/invalid login/i.test(err?.message||'')?'E-mail ou senha incorretos.':'Não deu certo: '+(err?.message||err))}
+  $('l_b').disabled=false;
+ });
+ $('sair').onclick=()=>sb.auth.signOut();
+ let started=false;
+ const show=async session=>{
+  if(!session){gate.hidden=false;app.hidden=true;return}
+  const{data:eq}=await sb.from('equipe').select('user_id,nome,papel');
+  const mine=(eq||[]).find(r=>r.user_id===session.user.id);
+  if(!mine||mine.papel!=='equipe'){gate.hidden=false;app.hidden=true;msg('Este usuário ainda não foi liberado na equipe. Peça ao responsável para incluir você.');await sb.auth.signOut();return}
+  (eq||[]).forEach(r=>names[r.user_id]=r.nome);
+  me=session.user.id;$('uname').textContent=mine.nome;$('who').textContent=`Você está usando o sistema como ${mine.nome}.`;
+  gate.hidden=true;app.hidden=false;
+  if(!started){started=true;start(makeDb(sb))}
+ };
+ sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){gate.hidden=false;app.hidden=true;setMode('nova');msg('Crie sua nova senha.',1);return}setTimeout(()=>show(session))});
+ const{data}=await sb.auth.getSession();if(!data.session)gate.hidden=false;
+}
+/* adaptador: mesmo jeito de usar do armazenamento anterior (coleções e documentos) */
+function makeDb(sb){
+ const subs={};let ch=null;
+ const fetchCol=async c=>{const{data,error}=await sb.from('docs').select('id,data,version').eq('col',c);if(error)throw error;return data};
+ const fire=async c=>{for(const s of subs[c]||[]){try{const rows=await fetchCol(c);s(rows)}catch(e){}}};
+ const ensure=()=>{if(ch)return;ch=sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const c=(p.new&&p.new.col)||(p.old&&p.old.col);if(c)fire(c);else Object.keys(subs).forEach(fire)}).subscribe()};
+ setInterval(()=>Object.keys(subs).forEach(fire),120000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.keys(subs).forEach(fire)});
+ const split=p=>{const i=p.indexOf('/');return[p.slice(0,i),p.slice(i+1)]};
+ const chk=r=>{if(r.error)throw r.error;return r};
+ return{
+  collection:c=>({onSnapshot(cb,err){ensure();const f=rows=>cb({docs:rows.map(r=>({id:r.id,data:()=>r.data}))});(subs[c]=subs[c]||[]).push(f);fetchCol(c).then(f,e=>err&&err(e))}}),
+  doc:p=>{const[c,id]=split(p);return{
+   onSnapshot(cb,err){ensure();const f=rows=>{const r=rows.find(x=>x.id===id);cb({exists:!!r,data:()=>r?r.data:null})};(subs[c]=subs[c]||[]).push(f);fetchCol(c).then(f,e=>err&&err(e))},
+   async set(d){chk(await sb.from('docs').upsert({col:c,id,data:d}));fire(c)},
+   async update(d){chk(await sb.rpc('doc_merge',{p_col:c,p_id:id,p_patch:d}));fire(c)},
+   async delete(){chk(await sb.from('docs').delete().eq('col',c).eq('id',id));fire(c)}
+  }}
+ };
+}
+function start(x){
+ db=x;
+ const fail=err=>{$('dbst').textContent='Erro ao ler os dados: '+(err?.message||err)};
+ db.collection('listings').onSnapshot(s=>{rows=s.docs.map(d=>({...d.data(),id:d.id}));$('dbst').textContent=`Salvo na nuvem · ${rows.length} equipamento${rows.length===1?'':'s'} no funil`;drawAll()},fail);
+ db.collection('opps').onSnapshot(s=>{opps=s.docs.map(d=>({...d.data(),id:d.id})).filter(o=>o.tipo!=='venda');drawAll()},fail);
+ db.collection('alerts').onSnapshot(s=>{alerts=s.docs.map(d=>({...d.data(),id:d.id}));drawAll()},()=>{});
+ db.collection('precobr').onSnapshot(s=>{br={};s.docs.forEach(d=>br[d.id]=d.data());drawAll()},()=>{});
+ db.doc('meta/run').onSnapshot(s=>{meta=s.exists?s.data():null;drawOpps()},()=>{});
+ db.doc('config/custos').onSnapshot(s=>{const fresh=!s.exists?{}:s.data();cfg={...DEF,...fresh};if(!$('cs').value)fillCalc();drawAll()},()=>{});
+}
+boot();
+}
+</script>
+</body>
+</html>
